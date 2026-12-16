@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d1c">
+  <title>ROLEA AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ROLEA AI inicio"><span class="brand-mark">R</span><span>ROLEA <b>AI</b></span></a>
+    <button id="newStoryTop" class="button primary small">＋ Historia</button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-view="home">⌂ <span>Inicio</span></button>
+      <button class="nav" data-view="characters">♙ <span>Personajes</span></button>
+      <button class="nav" data-view="stories">▤ <span>Historias</span></button>
+      <div class="side-note"><b>Motor local</b><p>ROLEA AI genera escenas con reglas narrativas y memoria guardada en este dispositivo. No usa APIs ni servicios externos.</p></div>
+    </aside>
+    <section class="content">
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="eyebrow">TU ESPACIO DE HISTORIAS</div>
+          <h1>Las historias<br><span>empiezan acá.</span></h1>
+          <p>Creá personajes, armá escenarios y construí historias que quedan guardadas en tu dispositivo.</p>
+          <button class="button primary" id="createStoryHero">Crear una historia <span>→</span></button>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">SEGUÍ CREANDO</div><h2>Historias recientes</h2></div><button class="text-button" data-goto="stories">Ver todas →</button></div>
+        <div id="recentStories" class="story-grid"></div>
+      </section>
+      <section id="charactersView" class="view hidden">
+        <div class="section-head"><div><div class="eyebrow">ELENCO</div><h1>Personajes</h1><p class="muted">Elegí un personaje o creá uno desde cero.</p></div><button class="button primary" id="addCharacter">＋ Crear</button></div>
+        <input id="characterSearch" class="field search" placeholder="Buscar personajes..." autocomplete="off">
+        <div id="characterGrid" class="character-grid"></div>
+      </section>
+      <section id="storiesView" class="view hidden">
+        <div class="section-head"><div><div class="eyebrow">TUS UNIVERSOS</div><h1>Historias</h1><p class="muted">Tus conversaciones guardadas en este dispositivo.</p></div><button class="button primary" id="createStoryList">＋ Nueva</button></div>
+        <div id="allStories" class="story-grid"></div>
+      </section>
+      <section id="chatView" class="view hidden">
+        <div class="chat-head"><button id="backStories" class="icon-button">←</button><div><h2 id="chatTitle">Historia</h2><p id="chatCast" class="muted"></p></div><button id="chatOptions" class="icon-button">⋯</button></div>
+        <div id="messages" class="messages"></div>
+        <div class="composer"><textarea id="messageInput" rows="1" placeholder="Escribí lo que sucede..."></textarea><button id="sendMessage" class="send-button" aria-label="Enviar">➤</button></div>
+        <p class="tiny-note">ROLEA AI es un motor narrativo local: sus respuestas son generadas por reglas y plantillas, no por un modelo lingüístico avanzado.</p>
+      </section>
+    </section>
+  </main>
+  <dialog id="storyDialog">
+    <form method="dialog" id="storyForm" class="dialog-form">
+      <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+      <div class="eyebrow">NUEVA AVENTURA</div><h2>Crear historia</h2>
+      <label>Nombre<input id="storyName" class="field" maxlength="60" placeholder="Ej. El misterio del tren"></label>
+      <label>Escenario<textarea id="storySetting" class="field" rows="3" placeholder="¿Dónde y cuándo sucede?"></textarea></label>
+      <label>Personajes participantes<select id="storyCharacters" class="field" multiple size="5"></select><small>Podés elegir varios. Mantené presionado para seleccionar más de uno en iPhone.</small></label>
+      <button class="button primary full" id="saveStory" value="default">Crear historia</button>
+    </form>
+  </dialog>
+  <dialog id="characterDialog">
+    <form method="dialog" id="characterForm" class="dialog-form">
+      <button class="dialog-close" value="cancel" aria-label="Cerrar">×</button>
+      <div class="eyebrow">DISEÑÁ TU PERSONAJE</div><h2>Nuevo personaje</h2>
+      <label>Nombre<input id="charName" class="field" maxlength="40" required></label>
+      <label>Personalidad<textarea id="charPersonality" class="field" rows="3" placeholder="Ej. sarcástico, observador y reservado"></textarea></label>
+      <label>Historia<textarea id="charBio" class="field" rows="3" placeholder="Su pasado, objetivos y contexto"></textarea></label>
+      <label>Forma de hablar<input id="charVoice" class="field" placeholder="Ej. frases cortas, humor seco"></label>
+      <button class="button primary full" id="saveCharacter" value="default">Guardar personaje</button>
+    </form>
+  </dialog>
+  <dialog id="optionsDialog">
+    <form method="dialog" class="dialog-form">
+      <button class="dialog-close" value="cancel">×</button><h2>Opciones de historia</h2>
+      <button id="exportStory" class="button secondary full" value="cancel">Exportar conversación (.txt)</button>
+      <button id="deleteStory" class="button danger full" value="cancel">Eliminar historia</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
